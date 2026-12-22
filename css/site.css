@@ -100,11 +100,14 @@ a { color: var(--blue); }
   justify-content: center;
   min-height: 44px;
   padding: 0 18px;
+  border: 0;
   border-radius: 8px;
   background: var(--orange);
   color: var(--white);
   text-decoration: none;
+  font: inherit;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .btn-light {
@@ -282,7 +285,78 @@ a { color: var(--blue); }
   font-size: 20px;
 }
 
-.card p { margin: 0; color: var(--muted); }
+.card p { margin: 0 0 10px; color: var(--muted); }
+.card p:last-child { margin-bottom: 0; }
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-form,
+.contact-details {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.contact-form h2,
+.contact-details h2 {
+  margin-bottom: 8px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.field label {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid #cfd9e6;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--text);
+  background: #fbfdff;
+}
+
+.field textarea { min-height: 140px; resize: vertical; }
+
+.form-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.detail-list {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-list li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.detail-list strong {
+  display: block;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
 
 .product {
   display: grid;
@@ -351,7 +425,7 @@ a { color: var(--blue); }
 @media (max-width: 860px) {
   .header-inner { flex-wrap: wrap; padding: 12px 0; }
   .nav { width: 100%; margin-left: 0; flex-wrap: wrap; gap: 12px 16px; }
-  .hero-grid, .split, .cards, .footer-grid, .checks, .product {
+  .hero-grid, .split, .cards, .footer-grid, .checks, .product, .contact-layout {
     grid-template-columns: 1fr;
   }
   .hero { padding: 42px 0 96px; }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Contact - GRV Soft Solutions</title>
-  <meta name="description" content="Contact GRV Soft Solutions at grvsoftsolutions1@gmail.com about MultiL, official packages, licensing, and Enterprise edition." />
+  <meta name="description" content="Contact GRV Soft Solutions at grvsoftsolutions1@gmail.com about MultiL, licensing, and Enterprise edition." />
   <link rel="icon" href="assets/favicon.png" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
@@ -28,8 +28,8 @@
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">CONTACT</p>
-        <h1>Talk with GRV Soft Solutions</h1>
-        <p>GRV Soft Solutions builds reliable software for clear, private work. We publish MultiL, a tabbed text and code editor for Windows, macOS, Linux, Android, and iOS. Files stay on the device, with no account required.</p>
+        <h1>We are listening.</h1>
+        <p>Write to GRV Soft Solutions about MultiL, licensing, or company questions. We publish MultiL, a tabbed text and code editor for Windows, macOS, Linux, Android, and iOS.</p>
         <p><a class="btn" href="mailto:grvsoftsolutions1@gmail.com">Email GRV</a></p>
       </div>
       <div class="hero-card">
@@ -39,26 +39,67 @@
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <h2>Where to go</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>MultiL product site</h3>
-          <p>Download official packages, read the license, and review install notes.</p>
-          <p><a href="https://venkatasv.github.io/MultiL-site/contact.html">Open MultiL contact</a></p>
-        </article>
-        <article class="card">
-          <h3>GitHub</h3>
-          <p>The company site and public organization are on GitHub.</p>
-          <p><a href="https://github.com/grvsoftsolutions">github.com/grvsoftsolutions</a></p>
-        </article>
-        <article class="card">
-          <h3>Email</h3>
-          <p>Write to GRV Soft Solutions at this address for MultiL, licensing, and company questions.</p>
-          <p><a href="mailto:grvsoftsolutions1@gmail.com">grvsoftsolutions1@gmail.com</a></p>
-          <p>Do not send passwords or documents to anyone who claims to collect for GRV.</p>
-        </article>
-      </div>
+    <div class="wrap contact-layout">
+      <form class="contact-form" id="contact-form">
+        <h2>Send a message</h2>
+        <p class="lead">This form opens your email app and addresses the message to GRV.</p>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic" required>
+            <option value="">Select a topic</option>
+            <option>MultiL download or install</option>
+            <option>License</option>
+            <option>MultiL Enterprise</option>
+            <option>Company question</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <p style="margin-top:18px;"><button class="btn" type="submit">Send email</button></p>
+        <p class="form-note">Do not send passwords or documents to anyone who claims to collect for GRV.</p>
+      </form>
+
+      <aside class="contact-details">
+        <h2>Contact details</h2>
+        <p class="lead">Use the published GRV email for company and MultiL questions.</p>
+        <ul class="detail-list">
+          <li>
+            <strong>Email</strong>
+            <a href="mailto:grvsoftsolutions1@gmail.com">grvsoftsolutions1@gmail.com</a>
+          </li>
+          <li>
+            <strong>Company site</strong>
+            <a href="https://grvsoftsolutions.github.io/">grvsoftsolutions.github.io</a>
+          </li>
+          <li>
+            <strong>MultiL</strong>
+            <a href="https://venkatasv.github.io/MultiL-site/contact.html">MultiL contact page</a>
+          </li>
+          <li>
+            <strong>GitHub</strong>
+            <a href="https://github.com/grvsoftsolutions">github.com/grvsoftsolutions</a>
+          </li>
+          <li>
+            <strong>Phone and office</strong>
+            A company phone number and office address are not published on this site yet.
+          </li>
+        </ul>
+      </aside>
     </div>
   </section>
 
@@ -89,5 +130,18 @@
     </div>
     <div class="wrap copyright">© 2026 GRV Soft Solutions. Good Reliable Vision. All rights reserved.</div>
   </footer>
+
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var topic = document.getElementById("topic").value;
+      var message = document.getElementById("message").value.trim();
+      var subject = "GRV contact: " + topic;
+      var body = "Name: " + name + "\nEmail: " + email + "\nTopic: " + topic + "\n\n" + message;
+      window.location.href = "mailto:grvsoftsolutions1@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  </script>
 </body>
 </html>
